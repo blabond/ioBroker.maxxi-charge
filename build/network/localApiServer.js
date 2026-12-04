@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const node_http_1 = __importDefault(require("node:http"));
 const constants_1 = require("../constants");
 const helpers_1 = require("../utils/helpers");
+const usedResources_1 = require("../utils/usedResources");
 const ABORTED_PEER_WARNING_THROTTLE_MS = 15 * 60_000;
 function sendJson(response, statusCode, payload) {
     response.writeHead(statusCode, {
@@ -130,6 +131,7 @@ class LocalApiServer {
             server.listen(this.config.localPort);
         });
         this.adapter.log.debug(`Local API listening on port ${this.config.localPort}.`);
+        void (0, usedResources_1.registerUsedResource)(this.adapter, 'tcpPort', { port: this.config.localPort });
     }
     async dispose() {
         if (!this.server) {

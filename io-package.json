@@ -70,6 +70,7 @@
         },
         "platform": "Javascript/Node.js",
         "mode": "daemon",
+        "declareUsedResources": true,
         "icon": "maxxi-charge.png",
         "extIcon": "https://raw.githubusercontent.com/blabond/ioBroker.maxxi-charge/main/admin/maxxi-charge.png",
         "readme": "https://github.com/blabond/ioBroker.maxxi-charge/blob/main/README.md",
