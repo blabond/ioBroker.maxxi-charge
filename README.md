@@ -54,6 +54,7 @@ http://www.maxxisun.de
 - Replaced Axios with native fetch
 - Fixed BKW mode after deactivation
 - Dependencies update
+- (@GermanBluefox) The port of the local API is reported to js-controller 8, which warns when a port is used twice
 
 ### 1.4.48 (2026-04-02)
 

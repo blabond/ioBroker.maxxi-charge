@@ -3,6 +3,7 @@ import type { Socket } from 'node:net';
 import { LOCAL_API_BODY_LIMIT_BYTES, LOCAL_API_CLOUD_MIRROR_URL, REQUEST_TIMEOUT_MS } from '../constants';
 import type { AdapterInstance, DeviceTouchEvent } from '../types/shared';
 import { isRecord, normalizeDeviceId, normalizeIpAddress } from '../utils/helpers';
+import { registerUsedResource } from '../utils/usedResources';
 import type DeviceRegistry from '../core/deviceRegistry';
 import type StateManager from '../core/stateManager';
 import type RequestClient from './requestClient';
@@ -168,6 +169,7 @@ export default class LocalApiServer {
         });
 
         this.adapter.log.debug(`Local API listening on port ${this.config.localPort}.`);
+        void registerUsedResource(this.adapter, 'tcpPort', { port: this.config.localPort });
     }
 
     public async dispose(): Promise<void> {
